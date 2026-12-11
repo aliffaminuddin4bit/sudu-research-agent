@@ -1,0 +1,14 @@
+AI agents
+
+An AI agent is a program that uses a large language model (LLM) to decide what to do next.
+A normal chatbot answers a question once. An agent can break a task into steps, call tools
+(such as search or file readers), read the results and continue until the task is done.
+
+Main parts of an agent:
+- The LLM, which reasons and chooses the next action.
+- Tools, which are functions the agent can ask to run.
+- State, which stores the conversation and results so far.
+- A loop, which repeats "think, act, observe" until the agent has a final answer.
+
+Common risks: the agent may call the wrong tool, loop too long or trust a wrong result.
+Good designs add limits on the number of steps and handle tool errors gracefully.

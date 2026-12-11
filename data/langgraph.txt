@@ -1,0 +1,13 @@
+LangGraph
+
+LangGraph is a Python library for building agent workflows as graphs.
+A graph has nodes (steps written as Python functions) and edges (arrows that decide
+which step runs next). Edges can be conditional, for example "if the LLM asks for a tool,
+go to the tool node, otherwise finish".
+
+All nodes share one state object. Each node reads the state and returns the parts it
+wants to update. A checkpointer can save the state after every step, and a thread id
+names the conversation so that the same thread continues with the same memory.
+
+Why use a graph: the flow is explicit, easy to draw as a diagram, easy to test, and easy
+to extend with more nodes later.

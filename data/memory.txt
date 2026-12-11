@@ -1,0 +1,11 @@
+Memory and state persistence
+
+An LLM has no memory between calls. To make an agent remember, the application keeps the
+conversation in a state object and sends it back to the LLM on every turn.
+
+Short-term memory lives inside one conversation thread. In LangGraph it is saved by a
+checkpointer and identified by a thread id. Using the same thread id continues the same
+conversation. A new thread id starts a fresh one.
+
+Simple checkpointers keep data in RAM and lose it when the program stops. Database-backed
+checkpointers, for example SQLite, keep it between runs.
