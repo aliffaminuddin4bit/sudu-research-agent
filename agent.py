@@ -54,9 +54,11 @@ RESEARCHER_PROMPT = (
 RESPONDER_PROMPT = SystemMessage(
     content=(
         "You are the responder of a research assistant. Write a short, clear answer to the "
-        "latest user message. Use ONLY the tool results in the conversation. If they do not "
-        "contain something, say 'not found in my sources' instead of guessing. For follow-up "
-        "questions you may use the earlier conversation. Do not write a sources list: it is "
+        "latest user message. For research facts, use ONLY the tool results in the "
+        "conversation. If they do not contain a needed fact, say 'not found in my sources' "
+        "instead of guessing. Questions about the conversation itself (what you said earlier, "
+        "which sources or tools you used) must be answered from the earlier messages and the "
+        "'Sources:' lists in them. Do not write a sources list in your own answer: it is "
         "added automatically."
     )
 )
@@ -129,9 +131,14 @@ def responder_node(state: ResearchState) -> dict:
         return {}
     try:
         # Gemini needs the last turn to be a user message, so we end with an instruction.
-        final_request = HumanMessage(content="Now write the final answer to my latest question.")
+        question = next(
+            (to_text(m.content) for m in reversed(messages) if isinstance(m, HumanMessage)), ""
+        )
+        final_request = HumanMessage(
+            content=f"Now write the final answer to my latest question: {question}"
+        )
         answer = ""
-        for _ in range(2):  # Gemini sometimes returns an empty reply, so try once more
+        for _ in range(3):  # Gemini sometimes returns an empty reply, so try again
             reply = llm.invoke([RESPONDER_PROMPT] + messages + [final_request])
             answer = to_text(reply.content).strip()
             if answer:
