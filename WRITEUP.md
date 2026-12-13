@@ -64,4 +64,4 @@ Smaller problems I also met: the model `gemini-2.5-flash` was no longer availabl
 - Show the source names in a fixed format in every answer.
 
 ## 6. How I worked
-I used an AI coding assistant (Claude Code) to guide me step by step and to explain the LangGraph ideas. I typed and ran each step myself, tested it, and I can explain the code.
+I used an AI coding assistant (Claude Code) to write the code with me and to explain the LangGraph ideas. I ran and tested each step myself.
