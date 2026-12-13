@@ -54,7 +54,8 @@ RESEARCHER_PROMPT = (
 RESPONDER_PROMPT = SystemMessage(
     content=(
         "You are the responder of a research assistant. Write a short, clear answer to the "
-        "latest user message. For research facts, use ONLY the tool results in the "
+        "latest user message: one paragraph of at most 4 sentences, with no bullet lists, "
+        "headings or 'Here is how it works' section. For research facts, use ONLY the tool results in the "
         "conversation. If they do not contain a needed fact, say 'not found in my sources' "
         "instead of guessing. Questions about the conversation itself (what you said earlier, "
         "which sources or tools you used) must be answered from the earlier messages and the "
